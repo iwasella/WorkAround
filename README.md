@@ -1,9 +1,21 @@
 # WorkAround
 
 A calendar that compares academic breaks and holidays across 56 U.S. universities for the 2026-2027 school year. 
+
 You can try the live planner here: [iwasella.github.io/WorkAround](https://iwasella.github.io/WorkAround/)
 
-Background:
+## NOTICE 🥸
+I would like to clarify that as of recent updates, about 99.99% of this project was vibe-coded with the use of Codex. Besides being for fun, I'm also using this project as a learning experience to actively review AI-Generated code and tweak this architecture.
+
+TLDR: Repo owner acknowledges project as AI vibes-coded and yearning to improve system.
+
+## Architecture thoughts 🧍
+- **Static site, bundled data:** dates live in `academic-calendars.js`, so the site is fast and doesn't depend on university sites being up.
+- **No live scraping in the browser:** every school formats its calendar differently, and browsers block cross-site reads.
+- **Weekly updater:** a GitHub Action runs `scripts/scrape-calendars.mjs`, runs the tests, and opens a pull request for review. It supports 2 of 56 schools; the rest are sourced by hand.
+- **Tests gate deployment:** `node --test` checks date validity and import parsers before anything goes live.
+- **Hosting:** GitHub Pages, chosen because it's free and needs no server.
+- **Known gaps:** some tests need review, and each new school needs its own parsing logic.
 
 ## What you can do
 
@@ -54,4 +66,3 @@ The sitemap is available at [`sitemap.xml`](https://iwasella.github.io/WorkAroun
 
 The `Update academic calendars` workflow runs every Monday at 08:00 UTC. It currently checks a small set of supported university pages, validates any resulting data changes, and opens a pull request for review. Unsupported page layouts are skipped with a warning. No API key or paid service is required.
 
-To run it manually, open the repository’s **Actions** tab, choose **Update academic calendars**, select **Run workflow**, then confirm with **Run workflow**. If you later configure an updater that uses Gemini, add `GEMINI_API_KEY` under **Settings → Secrets and variables → Actions → New repository secret**; the current proof of concept does not use it.
