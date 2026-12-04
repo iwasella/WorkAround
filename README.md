@@ -1,8 +1,9 @@
 # WorkAround
 
-**Find the days your university breaks line up with your friends’ calendars.** WorkAround compares academic breaks and holidays across 56 U.S. universities for the 2026–27 school year.
+A calendar that compares academic breaks and holidays across 56 U.S. universities for the 2026-2027 school year. 
 
-Try the live planner: [iwasella.github.io/WorkAround](https://iwasella.github.io/WorkAround/)
+
+You can try the live planner here: [iwasella.github.io/WorkAround](https://iwasella.github.io/WorkAround/)
 
 ## What you can do
 
